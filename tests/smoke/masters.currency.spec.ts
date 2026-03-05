@@ -2,6 +2,7 @@ import { test, expect } from '../../utils/BaseTest';
 import { SessionManager } from '../../utils/SessionManager';
 import { TestDataLoader } from '../../utils/TestDataLoader';
 import { MainPage } from '../../pages/MainPage';
+import properties from '../../properties.json';
 
 const testData = TestDataLoader.loadData<{
   validLogin: { email: string; password: string; expected: string };
@@ -9,13 +10,6 @@ const testData = TestDataLoader.loadData<{
 
 test.describe('Currencies and Exchange Rates - DevExpress Dual Grid Validation', () => {
   let consoleMessages: string[] = [];
-
-  test.beforeEach(async ({ page }) => {
-    // Attach console listener before grids load (MANDATORY for console metadata rule)
-    page.on('console', (msg) => {
-      consoleMessages.push(msg.text());
-    });
-  });
 
   test('should validate dual DevExpress grids with CSS injection and console metadata', async ({ browser }) => {
     const context = await SessionManager.createAuthenticatedSession(
@@ -31,7 +25,7 @@ test.describe('Currencies and Exchange Rates - DevExpress Dual Grid Validation',
     });
 
     // Navigate directly to Currency page
-    await page.goto('https://coremasters.algorithms.com/CurrencyPage?stepType=Master&stepCode=CURRENCYEXRATE&processCode=Masters');
+    await page.goto(properties.predeployment.currencyPageUrl);
     await page.waitForLoadState('networkidle');
 
     // MANDATORY: Inject CSS to disable DevExpress virtualization for BOTH grids
@@ -134,8 +128,13 @@ test.describe('Currencies and Exchange Rates - DevExpress Dual Grid Validation',
     );
     const page = await context.newPage();
 
+    // Attach console listener
+    page.on('console', (msg) => {
+      consoleMessages.push(msg.text());
+    });
+
     // Navigate to Currency page
-    await page.goto('https://coremasters.algorithms.com/CurrencyPage?stepType=Master&stepCode=CURRENCYEXRATE&processCode=Masters');
+    await page.goto(properties.predeployment.currencyPageUrl);
     await page.waitForLoadState('networkidle');
 
     // Apply CSS injection for both grids stabilization
@@ -210,8 +209,13 @@ test.describe('Currencies and Exchange Rates - DevExpress Dual Grid Validation',
     );
     const page = await context.newPage();
 
+    // Attach console listener
+    page.on('console', (msg) => {
+      consoleMessages.push(msg.text());
+    });
+
     // Navigate to Currency page
-    await page.goto('https://coremasters.algorithms.com/CurrencyPage?stepType=Master&stepCode=CURRENCYEXRATE&processCode=Masters');
+    await page.goto(properties.predeployment.currencyPageUrl);
     await page.waitForLoadState('networkidle');
 
     // Apply CSS injection for grid stabilization
@@ -271,8 +275,13 @@ test.describe('Currencies and Exchange Rates - DevExpress Dual Grid Validation',
     );
     const page = await context.newPage();
 
+    // Attach console listener
+    page.on('console', (msg) => {
+      consoleMessages.push(msg.text());
+    });
+
     // Navigate to Currency page
-    await page.goto('https://coremasters.algorithms.com/CurrencyPage?stepType=Master&stepCode=CURRENCYEXRATE&processCode=Masters');
+    await page.goto(properties.predeployment.currencyPageUrl);
     await page.waitForLoadState('networkidle');
 
     // Apply CSS injection for grid stabilization
@@ -343,8 +352,13 @@ test.describe('Currencies and Exchange Rates - DevExpress Dual Grid Validation',
     );
     const page = await context.newPage();
 
+    // Attach console listener
+    page.on('console', (msg) => {
+      consoleMessages.push(msg.text());
+    });
+
     // Navigate to Currency page
-    await page.goto('https://coremasters.algorithms.com/CurrencyPage?stepType=Master&stepCode=CURRENCYEXRATE&processCode=Masters');
+    await page.goto(properties.predeployment.currencyPageUrl);
     await page.waitForLoadState('networkidle');
 
     // Apply CSS injection for grid stabilization
@@ -407,8 +421,13 @@ test.describe('Currencies and Exchange Rates - DevExpress Dual Grid Validation',
     );
     const page = await context.newPage();
 
+    // Attach console listener
+    page.on('console', (msg) => {
+      consoleMessages.push(msg.text());
+    });
+
     // Navigate to Currency page
-    await page.goto('https://coremasters.algorithms.com/CurrencyPage?stepType=Master&stepCode=CURRENCYEXRATE&processCode=Masters');
+    await page.goto(properties.predeployment.currencyPageUrl);
     await page.waitForLoadState('networkidle');
 
     // Apply CSS injection for grid stabilization
@@ -476,8 +495,13 @@ test.describe('Currencies and Exchange Rates - DevExpress Dual Grid Validation',
     );
     const page = await context.newPage();
 
+    // Attach console listener
+    page.on('console', (msg) => {
+      consoleMessages.push(msg.text());
+    });
+
     // Navigate to Currency page
-    await page.goto('https://coremasters.algorithms.com/CurrencyPage?stepType=Master&stepCode=CURRENCYEXRATE&processCode=Masters');
+    await page.goto(properties.predeployment.currencyPageUrl);
     await page.waitForLoadState('networkidle');
 
     // Apply CSS injection for grid stabilization
